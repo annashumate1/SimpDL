@@ -141,7 +141,14 @@ class ThreadClient:
             from playwright.sync_api import sync_playwright
 
             self.playwright = self.playwright or sync_playwright().start()
-            self.browser = self.playwright.chromium.launch(headless=not self.browser_mode)
+            # Cloudflare keeps re-asking for verification in a browser that reports automation (navigator.webdriver,
+            # --enable-automation), and trusts an installed Chrome more than Playwright's bundled Chromium.
+            launch = {"headless": not self.browser_mode, "ignore_default_args": ["--enable-automation"],
+                      "args": ["--disable-blink-features=AutomationControlled"]}
+            try:
+                self.browser = self.playwright.chromium.launch(channel="chrome", **launch)
+            except Exception:  # Google Chrome is not installed.
+                self.browser = self.playwright.chromium.launch(**launch)
             options = {}
             if self.cookie_data.get("user_agent"):
                 options["user_agent"] = self.cookie_data["user_agent"]
