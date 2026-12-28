@@ -104,7 +104,7 @@ Use **Page range…** to add specific pages. If explicit page URLs such as `page
 
 ### Authentication
 
-**Browser login** opens a browser window where you can sign in or complete verification. The app waits up to two minutes for the thread to become accessible. Once you are in, the window closes and the remaining pages are read in the background; it reopens only if the site refuses that. This browser session lasts for the current run.
+**Browser login** opens a browser window where you can sign in or complete verification. The app waits up to two minutes for the thread to become accessible. Once you are in, the window closes and the remaining pages are read in the background; it reopens only if the site refuses that. This browser session lasts for the current run. If Google Chrome is installed, the window uses it; Cloudflare verification passes more readily there than in the bundled Chromium.
 
 To reuse an existing browser session:
 
@@ -167,6 +167,8 @@ This creates `SimpDL-github/` and `SimpDL-github.zip` beside the project. It cop
 ## Troubleshooting
 
 **The app cannot open a thread:** Try Browser login. If the browser itself cannot access the thread, resolve that access problem first. For saved sessions, refresh the cookies and matching User-Agent.
+
+**Cloudflare verification keeps repeating in the browser window:** Install Google Chrome, which SimpDL then uses for Browser login. Alternatively, pass the check in your own browser and use Saved cookies with that browser's User-Agent.
 
 **A video fails:** Check the activity log for the failed link. Update dependencies with `python -m pip install --upgrade -r requirements.txt`. Install ffmpeg if the host requires merging audio and video.
 

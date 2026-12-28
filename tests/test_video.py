@@ -84,6 +84,14 @@ class VideoParsingTests(unittest.TestCase):
         media, _ = parse_media_page(html, URL)
         self.assertEqual([(m.kind, m.url) for m in media], [("embed", "https://bunkr.ac/a/Album123")])
 
+    def test_signature_links_are_not_post_media(self):
+        # XenForo markup: the signature's bbWrapper sits inside .message-content next to the post body.
+        html = f'''<div class="message-content">{post('<a href="https://bunkr.cr/v/post1">clip</a>')}
+            <aside class="message-signature"><div class="bbWrapper">
+            <a href="https://bunkr.cr/a/SigAlbum">2tb+ files</a></div></aside></div>'''
+        media, _ = parse_media_page(html, URL)
+        self.assertEqual([m.url for m in media], ["https://bunkr.cr/v/post1"])
+
     def test_bunkr_album_expansion_and_signing(self):
         album = '''window.albumFiles = [{ slug: "img1", type: "image/jpeg", }, { slug: "vid1", type: "video/mp4", },
             { slug: "zip1", type: "application/zip", }];'''
