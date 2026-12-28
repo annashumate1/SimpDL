@@ -182,6 +182,8 @@ def extract_media(soup, page_url):
     """Post images and videos in the order they appear on the page."""
     found = {}
     for body in soup.select(POST_SELECTOR):
+        if body.find_parent(class_="message-signature"):
+            continue  # A user's signature repeats under all their posts, in every thread; it is not post content.
         for node in body.select("img, video, iframe, [data-video-url], a[href]"):
             if node.name == "img":
                 url = _image_url(node, page_url)
